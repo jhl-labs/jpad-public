@@ -37,11 +37,11 @@ AI 기능은 사용자가 설정한 엔드포인트로만 요청합니다. API �
 
 | | Windows x64 | Linux x64 | macOS | 모바일 |
 |---|---|---|---|---|
-| 배포 바이너리 | 준비 중 | 0.1.3 | 없음 | 없음 |
-| 한글 IME (편집기·터미널) | 통과 | **미검증** | **미검증** | **미검증** |
-| 편집·대용량 파일 | 통과 | **미검증** | **미검증** | **미검증** |
+| 배포 바이너리 | 준비 중 | 0.1.3 | 0.2.0-rc.4 사전 배포 | 없음 |
+| 한글 IME (편집기·터미널) | 이전 버전에서 확인 | **미검증** | **미검증** | **미검증** |
+| 편집·대용량 파일 | 이전 버전에서 확인 | **미검증** | 100MiB 구간 열기 확인 | **미검증** |
 
-Windows 11 + WebView2 환경에서 검증했습니다. Linux 바이너리는 빌드와 프로세스 실행만 확인했고,
+Windows 검증은 이전 버전에서 Windows 11 + WebView2 환경으로 진행했습니다. Linux 바이너리는 빌드와 프로세스 실행만 확인했고,
 창 표시와 한글 입력은 확인하지 못했습니다. 특히 WebKitGTK + ibus/fcitx5 조합이 가장 위험합니다. Linux에서 써 보신
 결과를 [이슈](https://github.com/jhl-labs/jpad-public/issues/new?template=bug_report.yml)로
 알려 주시면 큰 도움이 됩니다.
@@ -49,15 +49,18 @@ Windows 11 + WebView2 환경에서 검증했습니다. Linux 바이너리는 빌
 ## 설치
 
 공개 릴리스는 [Releases](https://github.com/jhl-labs/jpad-public/releases)에 있습니다.
-첫 공개 릴리스는 0.1.3입니다. Windows 실행 파일은 준비 중입니다.
+macOS용 [0.2.0-rc.4 사전 배포](https://github.com/jhl-labs/jpad-public/releases/tag/v0.2.0-rc.4)와
+Linux x64용 [0.1.3](https://github.com/jhl-labs/jpad-public/releases/tag/v0.1.3)을 받을 수 있습니다.
 
 - **Windows**: `jpad-<버전>-x64.exe` 하나를 받아 실행합니다. 설치 과정이 없고,
   필요한 런타임은 WebView2뿐입니다(Windows 11 기본 탑재).
 - **Linux**: `jpad_<버전>_linux_amd64`를 받아 실행 권한을 주고 실행합니다.
   WebKitGTK 4.1 런타임이 필요합니다.
+- **macOS**: `jpad_0.2.0-rc.4_darwin_universal.dmg`를 열고 jpad를 응용 프로그램 폴더로 옮깁니다.
+  Apple Silicon과 Intel용 실행 파일을 포함하며, 실행은 Apple Silicon에서 확인했습니다.
 
-릴리스 바이너리에는 **코드 서명이 없습니다.** Windows에서는 SmartScreen 경고가 뜹니다.
-받은 파일은 릴리스에 첨부된 `SHA256SUMS`로 확인하세요.
+macOS 앱은 ad-hoc으로 서명했으며 Apple 공증을 받지 않았습니다. 받은 파일은 릴리스에 첨부된
+`SHA256SUMS`로 확인하세요.
 
 ```powershell
 # Windows
@@ -67,6 +70,9 @@ Windows 11 + WebView2 환경에서 검증했습니다. Linux 바이너리는 빌
 ```bash
 # Linux
 sha256sum -c SHA256SUMS --ignore-missing
+
+# macOS
+shasum -a 256 jpad_0.2.0-rc.4_darwin_universal.dmg
 ```
 
 ## 사용법
@@ -102,8 +108,8 @@ viewers, line-anchored review notes stored in `.jpad` sidecar files, an optional
 any OpenAI-compatible endpoint, a PTY terminal tab, encoding-preserving saves, and windowed
 editing for files larger than 64MB.
 
-Verified on Windows 11 + WebView2. The Linux build (0.1.3) has only been checked to build and
-start; window rendering and Korean input with WebKitGTK + ibus/fcitx5 are not yet verified. A
-Windows build of 0.1.3 is in preparation. Binaries are unsigned; verify them with the
-attached `SHA256SUMS`. The source code is private; this repository hosts releases, docs, and
-issues. See [`LICENSE`](LICENSE) for binary usage terms.
+The macOS universal pre-release (0.2.0-rc.4) was tested on Apple Silicon. Intel execution,
+manual Korean IME verification, and perceived large-file performance are pending. The app is
+ad-hoc signed and not notarized. Linux x64 remains available as 0.1.3. Verify downloads with
+the attached `SHA256SUMS`. This repository hosts releases, docs, and issues. See
+[`LICENSE`](LICENSE) for binary usage terms.
